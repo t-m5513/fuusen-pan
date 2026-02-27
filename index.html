@@ -218,7 +218,7 @@ function App() {
   function startGame(d) {
     clearInterval(timerR.current);
     if(fbR.current) clearTimeout(fbR.current);
-    setDan(d); scoreR.current=0; totalQR.current=0; comboR.current=0;
+    setDan(d); scoreR.current=0; totalQR.current=1; comboR.current=0;
     setScore(0); setTotalQ(0); setCombo(0); setTimeLeft(60); setFb(null); setBalloons([]); setShowQuit(false);
     const nq = genQ(d);
     setQ(nq); setChoices(makeChoices(nq,d,cnt));
