@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="ふうせんパン！">
+<title>ふうせんパン！かけ算ゲーム</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body { font-family: 'Hiragino Maru Gothic Pro', 'BIZ UDPGothic', 'Yu Gothic', sans-serif; min-height: 100vh; overflow-x: hidden; }
+  button { cursor: pointer; border: none; font-family: inherit; }
+  button:active { opacity: 0.85; }
+
+  .screen { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px; }
+  .screen-top { min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding-top: 40px; padding-left: 16px; padding-right: 16px; padding-bottom: 32px; }
+
+  /* home */
+  .home-bg { background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 50%, #ff9a9e 100%); }
+  .bounce { animation: bounce 1s infinite; }
+  @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-16px)} }
+  .title { font-size: 2.8rem; font-weight: 900; color: white; text-shadow: 3px 3px 0 #e05c00; margin-bottom: 8px; }
+  .subtitle { font-size: 1.1rem; font-weight: 700; color: white; margin-bottom: 32px; text-shadow: 1px 1px 2px rgba(0,0,0,0.3); }
+  .btn-start { background: white; color: #f97316; font-weight: 900; font-size: 1.4rem; padding: 20px 40px; border-radius: 24px; box-shadow: 0 8px 0 #e06c00; transition: transform 0.1s; display: block; margin: 0 auto; }
+  .btn-start:active { transform: translateY(4px); box-shadow: 0 4px 0 #e06c00; }
+  .btn-link { background: none; color: white; font-weight: 700; font-size: 1rem; text-decoration: underline; margin-top: 16px; display: block; }
+
+  /* select */
+  .select-bg { background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%); }
+  .section-title { font-size: 1.8rem; font-weight: 900; color: white; text-shadow: 2px 2px 0 #3a7bd5; margin-bottom: 8px; }
+  .section-sub { color: white; margin-bottom: 20px; font-size: 1rem; }
+  .btn-maze { width: 100%; max-width: 360px; padding: 20px; border-radius: 24px; font-weight: 900; font-size: 1.4rem; color: white; background: linear-gradient(135deg, #f093fb, #f5576c); box-shadow: 0 6px 0 #b01040; margin-bottom: 20px; transition: transform 0.1s; }
+  .btn-maze:active { transform: translateY(3px); box-shadow: 0 3px 0 #b01040; }
+  .dan-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; width: 100%; max-width: 360px; margin-bottom: 20px; }
+  .btn-dan { background: white; border-radius: 24px; padding: 20px 0; font-size: 1.2rem; font-weight: 900; color: #2563eb; box-shadow: 0 6px 0 #3a7bd5; transition: transform 0.1s; }
+  .btn-dan:active { transform: translateY(3px); box-shadow: 0 3px 0 #3a7bd5; }
+  .choice-box { background: rgba(255,255,255,0.8); border-radius: 16px; padding: 16px; width: 100%; max-width: 360px; margin-bottom: 16px; }
+  .choice-label { color: #4b5563; font-weight: 700; margin-bottom: 8px; }
+  .choice-btns { display: flex; gap: 8px; }
+  .btn-choice { flex: 1; padding: 8px; border-radius: 12px; font-weight: 900; font-size: 1.1rem; transition: all 0.15s; }
+  .btn-choice.active { background: #3b82f6; color: white; box-shadow: 0 3px 0 #1d4ed8; }
+  .btn-choice.inactive { background: #e5e7eb; color: #6b7280; }
+
+  /* game */
+  .game-normal { background: linear-gradient(135deg, #f8f9fa, #e9ecef); }
+  .game-maze { background: linear-gradient(135deg, #ffeef8, #f3e6ff); }
+  .game-correct { background: linear-gradient(135deg, #d4fc79, #96e6a1); }
+  .game-wrong { background: linear-gradient(135deg, #ffecd2, #ffb3b3); }
+  .timer-row { display: flex; justify-content: space-between; width: 100%; max-width: 360px; font-size: 0.85rem; font-weight: 700; color: #4b5563; margin-bottom: 6px; }
+  .timer-bar-bg { height: 20px; background: #e5e7eb; border-radius: 99px; overflow: hidden; width: 100%; max-width: 360px; margin-bottom: 20px; }
+  .timer-bar { height: 100%; border-radius: 99px; transition: width 1s linear; }
+  .question-card { background: white; border-radius: 24px; padding: 32px; margin-bottom: 24px; width: 100%; max-width: 360px; text-align: center; box-shadow: 0 8px 0 #ddd; }
+  .question-label { font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
+  .question-text { font-size: 3rem; font-weight: 900; color: #1f2937; }
+  .choices-grid { display: grid; gap: 12px; width: 100%; max-width: 360px; }
+  .choices-1 { grid-template-columns: 1fr; }
+  .choices-2 { grid-template-columns: repeat(2, 1fr); }
+  .choices-3 { grid-template-columns: repeat(3, 1fr); }
+  .btn-answer { background: white; border-radius: 16px; padding: 16px; font-size: 1.4rem; font-weight: 900; color: #374151; box-shadow: 0 5px 0 #ccc; transition: transform 0.1s; }
+  .btn-answer:active { transform: translateY(3px); box-shadow: 0 2px 0 #ccc; }
+  .wrong-msg { margin-top: 16px; font-size: 1.4rem; font-weight: 900; color: #ef4444; animation: bounce 0.5s infinite; }
+
+  /* balloon */
+  .balloon { position: fixed; font-size: 2rem; pointer-events: none; animation: balloonPop 0.8s forwards; }
+  @keyframes balloonPop { 0%{transform:scale(0.5);opacity:1} 50%{transform:scale(1.5);opacity:1} 100%{transform:scale(2);opacity:0} }
+
+  /* result */
+  .result-bg { background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 50%, #ff9a9e 100%); }
+  .result-card { background: rgba(255,255,255,0.9); border-radius: 24px; padding: 24px; margin-bottom: 24px; box-shadow: 0 8px 24px rgba(0,0,0,0.1); text-align: center; width: 100%; max-width: 360px; }
+  .result-score { font-size: 3.5rem; font-weight: 900; color: #f97316; }
+  .result-sub { color: #6b7280; font-size: 0.95rem; margin-top: 4px; }
+  .seal-row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 8px; }
+  .seal-item { width: 56px; height: 56px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; box-shadow: 0 4px 8px rgba(0,0,0,0.15); }
+  .btn-retry { background: white; color: #f97316; font-weight: 900; font-size: 1.2rem; padding: 16px 32px; border-radius: 16px; box-shadow: 0 6px 0 #c05000; width: 100%; max-width: 360px; display: block; transition: transform 0.1s; }
+  .btn-retry:active { transform: translateY(3px); box-shadow: 0 3px 0 #c05000; }
+
+  /* zukan */
+  .zukan-bg { background: linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%); }
+  .seal-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; width: 100%; max-width: 360px; }
+  .seal-grid-item { aspect-ratio: 1; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+  .empty-box { background: rgba(255,255,255,0.8); border-radius: 16px; padding: 32px; text-align: center; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const { useState, useEffect, useRef } = React;
+
+const ANIMALS = ["🐶","🐱","🐭","🐹","🐰","🦊","🐻","🐼","🐨","🐯","🦁","🐮","🐷","🐸","🐵","🐔","🐧","🐦","🦆","🦅","🦉","🦇","🐺","🐗","🐴","🦄","🐝","🐛","🦋","🐌","🐞","🐜","🐢","🐍","🦎","🐙","🦑","🦐","🦀","🐡","🐠","🐟","🐬","🐳","🦈","🐊","🐅","🐆","🦓","🐘","🦒","🦌","🐑","🐏","🐐","🐓","🦃","🦚","🦜","🦢","🦩","🐉","🌵","🎄","🌲","🌳","🌴","🌱","🌿","☘️","🍀","🍄","🌾","💐","🌷","🌹","🌺","🌸","🌼","🌻","🌞","🌙","⭐","🌟","💫","✨","🚂","🚃","🚄","🚅","🚆","🚇","🚈","🚌","🚑","🚒","🚓","🚕","🚗","🚙","🛻","🚚","🚛","🚜","🏎️","🏍️","🛵","🚲","🛴","🛹"];
+
+const COLORS = [
+  ["#fde68a","#fb923c"],["#fbcfe8","#f87171"],["#bfdbfe","#22d3ee"],
+  ["#bbf7d0","#10b981"],["#e9d5ff","#8b5cf6"],["#fed7aa","#f59e0b"]
+];
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function genQ(dan) {
+  const a = dan === 0 ? Math.floor(Math.random() * 9) + 1 : dan;
+  const b = Math.floor(Math.random() * 9) + 1;
+  return { a, b, ans: a * b };
+}
+
+function makeChoices(q, dan, cnt) {
+  let pool;
+  if (dan === 0) {
+    const all = [];
+    for (let a = 1; a <= 9; a++) for (let b = 1; b <= 9; b++) all.push(a * b);
+    pool = [...new Set(all)].filter(v => v !== q.ans);
+  } else {
+    pool = Array.from({length:9},(_,i)=>dan*(i+1)).filter(v=>v!==q.ans);
+  }
+  const cs = new Set([q.ans]);
+  shuffle(pool).slice(0, cnt - 1).forEach(v => cs.add(v));
+  return shuffle([...cs]);
+}
+
+const TITLES = [
+  {min:0,label:"はじめてのぼうけんか",emoji:"🌱"},
+  {min:5,label:"けいさんのたまご",emoji:"🥚"},
+  {min:15,label:"すうじのせんし",emoji:"⚔️"},
+  {min:30,label:"かけざんマスター",emoji:"🌟"},
+  {min:50,label:"でんせつのけいさんし",emoji:"👑"},
+  {min:80,label:"きゅうくのかみ",emoji:"⚡"},
+];
+function getTitle(s){for(let i=TITLES.length-1;i>=0;i--)if(s>=TITLES[i].min)return TITLES[i];return TITLES[0];}
+
+const KEY = "fuusen-pan-v1";
+function load(){try{const d=localStorage.getItem(KEY);return d?JSON.parse(d):{seals:[],total:0};}catch{return{seals:[],total:0};}}
+function save(d){try{localStorage.setItem(KEY,JSON.stringify(d));}catch{}}
+
+function App() {
+  const [screen, setScreen] = useState("home");
+  const [dan, setDan] = useState(null);
+  const [q, setQ] = useState(null);
+  const [choices, setChoices] = useState([]);
+  const [timeLeft, setTimeLeft] = useState(60);
+  const [score, setScore] = useState(0);
+  const [combo, setCombo] = useState(0);
+  const [fb, setFb] = useState(null);
+  const [balloons, setBalloons] = useState([]);
+  const [seals, setSeals] = useState([]);
+  const [newSeals, setNewSeals] = useState([]);
+  const [cnt, setCnt] = useState(9);
+  const scoreR = useRef(0);
+  const comboR = useRef(0);
+  const sealsR = useRef([]);
+  const timerR = useRef(null);
+  const fbR = useRef(null);
+
+  useEffect(() => {
+    const d = load();
+    setSeals(d.seals||[]);
+    sealsR.current = d.seals||[];
+  }, []);
+
+  function startGame(d) {
+    clearInterval(timerR.current);
+    if(fbR.current) clearTimeout(fbR.current);
+    setDan(d); scoreR.current=0; comboR.current=0;
+    setScore(0); setCombo(0); setTimeLeft(60); setFb(null); setBalloons([]);
+    const nq = genQ(d);
+    setQ(nq); setChoices(makeChoices(nq,d,cnt));
+    setScreen("game");
+  }
+
+  function nextQ(d) {
+    const nq = genQ(d);
+    setQ(nq); setChoices(makeChoices(nq,d,cnt));
+  }
+
+  useEffect(() => {
+    if (screen !== "game") return;
+    timerR.current = setInterval(() => {
+      setTimeLeft(t => {
+        if (t <= 1) { clearInterval(timerR.current); endGame(); return 0; }
+        return t - 1;
+      });
+    }, 1000);
+    return () => clearInterval(timerR.current);
+  }, [screen]);
+
+  function endGame() {
+    clearInterval(timerR.current);
+    const s = scoreR.current;
+    const earned = [];
+    for (let i = 0; i < Math.min(Math.floor(s/3)+1, 5); i++) {
+      const emoji = ANIMALS[Math.floor(Math.random()*ANIMALS.length)];
+      const c = COLORS[Math.floor(Math.random()*COLORS.length)];
+      earned.push({emoji, c, id: Date.now()+i});
+    }
+    setNewSeals(earned);
+    const upd = [...sealsR.current, ...earned];
+    setSeals(upd); sealsR.current = upd;
+    save({seals:upd, total:0});
+    setScreen("result");
+  }
+
+  function answer(val) {
+    if (fb) return;
+    if (val === q.ans) {
+      scoreR.current++; comboR.current++;
+      setScore(scoreR.current); setCombo(comboR.current);
+      setFb("ok");
+      const bs = Array.from({length:6},(_,i)=>({
+        id:Date.now()+i, x:15+Math.random()*70, y:30+Math.random()*40,
+        color:["#ff6b6b","#ffd93d","#6bcb77","#4d96ff","#ff922b"][Math.floor(Math.random()*5)]
+      }));
+      setBalloons(b=>[...b,...bs]);
+      setTimeout(()=>setBalloons([]),900);
+      fbR.current = setTimeout(()=>{setFb(null);nextQ(dan);}, 600);
+    } else {
+      comboR.current=0; setCombo(0); setFb("ng");
+      fbR.current = setTimeout(()=>setFb(null), 500);
+    }
+  }
+
+  // HOME
+  if (screen==="home") return React.createElement("div",{className:"screen home-bg"},
+    React.createElement("div",{style:{textAlign:"center",padding:"0 24px"}},
+      React.createElement("div",{className:"bounce",style:{fontSize:"5rem",marginBottom:"16px"}},"🎈"),
+      React.createElement("h1",{className:"title"},"ふうせんパン！"),
+      React.createElement("p",{className:"subtitle"},"かけ算マスターになろう！"),
+      React.createElement("button",{className:"btn-start",onClick:()=>setScreen("select")},"はじめる！ 🚀"),
+      React.createElement("button",{className:"btn-link",onClick:()=>setScreen("zukan")},`📚 ずかんをみる（${seals.length}まい）`)
+    )
+  );
+
+  // SELECT
+  if (screen==="select") return React.createElement("div",{className:"screen-top select-bg"},
+    React.createElement("h2",{className:"section-title"},"なんのだん？"),
+    React.createElement("p",{className:"section-sub"},"だんをえらんでね！"),
+    React.createElement("button",{className:"btn-maze",onClick:()=>startGame(0)},"🌀 ぜんぶまぜこぜ！"),
+    React.createElement("div",{className:"dan-grid"},
+      ...[1,2,3,4,5,6,7,8,9].map(n=>
+        React.createElement("button",{key:n,className:"btn-dan",onClick:()=>startGame(n)},`${n}のだん`)
+      )
+    ),
+    React.createElement("div",{className:"choice-box"},
+      React.createElement("p",{className:"choice-label"},"せんたくしの数："),
+      React.createElement("div",{className:"choice-btns"},
+        ...[3,5,9].map(n=>
+          React.createElement("button",{
+            key:n, className:`btn-choice ${cnt===n?"active":"inactive"}`,
+            onClick:()=>setCnt(n)
+          },`${n}つ`)
+        )
+      )
+    ),
+    React.createElement("button",{className:"btn-link",onClick:()=>setScreen("home")},"もどる")
+  );
+
+  // GAME
+  if (screen==="game" && q) {
+    const pct = (timeLeft/60)*100;
+    const barColor = timeLeft>30?"#6bcb77":timeLeft>10?"#ffd93d":"#ff6b6b";
+    const isMaze = dan===0;
+    const bgClass = fb==="ok"?"game-correct":fb==="ng"?"game-wrong":isMaze?"game-maze":"game-normal";
+    const colClass = cnt<=3?"choices-1":cnt<=5?"choices-2":"choices-3";
+    return React.createElement("div",{className:`screen-top ${bgClass}`,style:{justifyContent:"flex-start"}},
+      // balloons
+      ...balloons.map(b=>React.createElement("div",{
+        key:b.id, className:"balloon",
+        style:{left:`${b.x}%`,top:`${b.y}%`,color:b.color}
+      },"🎈")),
+      // timer
+      React.createElement("div",{className:"timer-row"},
+        React.createElement("span",null,`⏱ ${timeLeft}びょう`),
+        React.createElement("span",null,`⭐ ${score}もん`),
+        combo>=2?React.createElement("span",{style:{color:"#f97316"}},`🔥 ${combo}れんぞく！`):null
+      ),
+      React.createElement("div",{className:"timer-bar-bg"},
+        React.createElement("div",{className:"timer-bar",style:{width:`${pct}%`,background:barColor}})
+      ),
+      // question
+      React.createElement("div",{className:"question-card"},
+        React.createElement("p",{className:"question-label",style:{color:isMaze?"#c026d3":"#9ca3af"}},
+          isMaze?"🌀 まぜこぜモード":`${dan}のだん`
+        ),
+        React.createElement("p",{className:"question-text"},`${q.a} × ${q.b} = ?`)
+      ),
+      // choices
+      React.createElement("div",{className:`choices-grid ${colClass}`},
+        ...choices.map((c,i)=>
+          React.createElement("button",{key:i,className:"btn-answer",onClick:()=>answer(c)},c)
+        )
+      ),
+      fb==="ng"?React.createElement("p",{className:"wrong-msg"},"もういっかい！💪"):null
+    );
+  }
+
+  // RESULT
+  if (screen==="result") {
+    const t = getTitle(score);
+    const isMaze = dan===0;
+    return React.createElement("div",{className:"screen result-bg"},
+      React.createElement("div",{style:{textAlign:"center",width:"100%",maxWidth:"360px"}},
+        React.createElement("div",{style:{fontSize:"5rem",marginBottom:"16px"}},"t.emoji"===t.emoji?t.emoji:t.emoji),
+        React.createElement("h2",{style:{fontSize:"1.8rem",fontWeight:900,color:"white",textShadow:"2px 2px 0 #c05000",marginBottom:"4px"}},"きょうのスター！"),
+        React.createElement("p",{style:{color:"white",fontSize:"1.1rem",marginBottom:"16px"}},`「${t.label}」`),
+        React.createElement("div",{className:"result-card"},
+          React.createElement("p",{className:"result-score"},`${score}もん`),
+          React.createElement("p",{className:"result-sub"},isMaze?"🌀 まぜこぜモード":`${dan}のだん`),
+          combo>=3?React.createElement("p",{style:{color:"#ef4444",fontWeight:"bold",marginTop:"8px"}},`🔥 さいこうれんぞく ${combo}かい！`):null
+        ),
+        newSeals.length>0?React.createElement("div",{className:"result-card"},
+          React.createElement("p",{style:{fontWeight:"bold",color:"#374151",marginBottom:"8px"}},"🎁 シールをゲット！"),
+          React.createElement("div",{className:"seal-row"},
+            ...newSeals.map(s=>React.createElement("div",{
+              key:s.id,className:"seal-item",
+              style:{background:`linear-gradient(135deg,${s.c[0]},${s.c[1]})`}
+            },s.emoji))
+          )
+        ):null,
+        React.createElement("button",{className:"btn-retry",style:{marginBottom:"12px"},onClick:()=>startGame(dan)},"もういっかい！🔄"),
+        React.createElement("button",{className:"btn-link",onClick:()=>setScreen("select")},"だんをかえる"),
+        React.createElement("button",{className:"btn-link",onClick:()=>setScreen("zukan")},`📚 ずかんをみる（${seals.length}まい）`)
+      )
+    );
+  }
+
+  // ZUKAN
+  if (screen==="zukan") return React.createElement("div",{className:"screen-top zukan-bg"},
+    React.createElement("h2",{style:{fontSize:"1.8rem",fontWeight:900,color:"white",textShadow:"2px 2px 0 #3d8b40",marginBottom:"4px"}},"📚 シールずかん"),
+    React.createElement("p",{style:{color:"white",marginBottom:"16px"}},`ぜんぶで ${seals.length}まい！`),
+    seals.length===0
+      ?React.createElement("div",{className:"empty-box"},
+          React.createElement("p",{style:{fontSize:"2.5rem",marginBottom:"8px"}},"🤔"),
+          React.createElement("p",{style:{color:"#4b5563"}},"まだシールがないよ！\nゲームをやってゲットしよう！")
+        )
+      :React.createElement("div",{className:"seal-grid"},
+          ...seals.map((s,i)=>React.createElement("div",{
+            key:i,className:"seal-grid-item",
+            style:{background:`linear-gradient(135deg,${s.c[0]},${s.c[1]})`}
+          },s.emoji))
+        ),
+    React.createElement("button",{className:"btn-link",style:{marginTop:"24px"},onClick:()=>setScreen("home")},"もどる")
+  );
+
+  return null;
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(React.createElement(App));
+</script>
+</body>
+</html>
