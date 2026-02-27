@@ -18,7 +18,6 @@
   .screen { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px; }
   .screen-top { min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding-top: 40px; padding-left: 16px; padding-right: 16px; padding-bottom: 32px; }
 
-  /* home */
   .home-bg { background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 50%, #ff9a9e 100%); }
   .bounce { animation: bounce 1s infinite; }
   @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-16px)} }
@@ -28,7 +27,6 @@
   .btn-start:active { transform: translateY(4px); box-shadow: 0 4px 0 #e06c00; }
   .btn-link { background: none; color: white; font-weight: 700; font-size: 1rem; text-decoration: underline; margin-top: 16px; display: block; }
 
-  /* select */
   .select-bg { background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%); }
   .section-title { font-size: 1.8rem; font-weight: 900; color: white; text-shadow: 2px 2px 0 #3a7bd5; margin-bottom: 8px; }
   .section-sub { color: white; margin-bottom: 20px; font-size: 1rem; }
@@ -44,7 +42,6 @@
   .btn-choice.active { background: #3b82f6; color: white; box-shadow: 0 3px 0 #1d4ed8; }
   .btn-choice.inactive { background: #e5e7eb; color: #6b7280; }
 
-  /* game */
   .game-normal { background: linear-gradient(135deg, #f8f9fa, #e9ecef); }
   .game-maze { background: linear-gradient(135deg, #ffeef8, #f3e6ff); }
   .game-correct { background: linear-gradient(135deg, #d4fc79, #96e6a1); }
@@ -63,13 +60,11 @@
   .btn-answer:active { transform: translateY(3px); box-shadow: 0 2px 0 #ccc; }
   .wrong-msg { margin-top: 16px; font-size: 1.4rem; font-weight: 900; color: #ef4444; animation: bounce 0.5s infinite; }
 
-  /* balloon */
   .balloon { position: fixed; font-size: 2rem; pointer-events: none; animation: balloonPop 0.8s forwards; }
   @keyframes balloonPop { 0%{transform:scale(0.5);opacity:1} 50%{transform:scale(1.5);opacity:1} 100%{transform:scale(2);opacity:0} }
 
-  /* result */
   .result-bg { background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 50%, #ff9a9e 100%); }
-  .result-card { background: rgba(255,255,255,0.9); border-radius: 24px; padding: 24px; margin-bottom: 24px; box-shadow: 0 8px 24px rgba(0,0,0,0.1); text-align: center; width: 100%; max-width: 360px; }
+  .result-card { background: rgba(255,255,255,0.9); border-radius: 24px; padding: 24px; margin-bottom: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.1); text-align: center; width: 100%; max-width: 360px; }
   .result-score { font-size: 3.5rem; font-weight: 900; color: #f97316; }
   .result-sub { color: #6b7280; font-size: 0.95rem; margin-top: 4px; }
   .seal-row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 8px; }
@@ -77,11 +72,26 @@
   .btn-retry { background: white; color: #f97316; font-weight: 900; font-size: 1.2rem; padding: 16px 32px; border-radius: 16px; box-shadow: 0 6px 0 #c05000; width: 100%; max-width: 360px; display: block; transition: transform 0.1s; }
   .btn-retry:active { transform: translateY(3px); box-shadow: 0 3px 0 #c05000; }
 
-  /* zukan */
   .zukan-bg { background: linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%); }
   .seal-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; width: 100%; max-width: 360px; }
   .seal-grid-item { aspect-ratio: 1; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
   .empty-box { background: rgba(255,255,255,0.8); border-radius: 16px; padding: 32px; text-align: center; }
+
+  /* きろく画面 */
+  .kiroku-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+  .kiroku-card { background: rgba(255,255,255,0.95); border-radius: 20px; width: 100%; max-width: 360px; overflow: hidden; margin-bottom: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.15); }
+  .kiroku-row { display: flex; align-items: center; padding: 14px 16px; border-bottom: 1px solid #f3f4f6; gap: 12px; }
+  .kiroku-row:last-child { border-bottom: none; }
+  .kiroku-rank { font-size: 1.3rem; font-weight: 900; width: 32px; text-align: center; flex-shrink: 0; }
+  .kiroku-info { flex: 1; }
+  .kiroku-score { font-size: 1.4rem; font-weight: 900; color: #f97316; }
+  .kiroku-dan { font-size: 0.8rem; color: #6b7280; margin-top: 2px; }
+  .kiroku-date { font-size: 0.75rem; color: #9ca3af; text-align: right; flex-shrink: 0; }
+  .kiroku-empty { background: rgba(255,255,255,0.8); border-radius: 16px; padding: 32px; text-align: center; width: 100%; max-width: 360px; }
+  .rank-1 { color: #f59e0b; }
+  .rank-2 { color: #9ca3af; }
+  .rank-3 { color: #b45309; }
+  .rank-other { color: #d1d5db; }
 </style>
 </head>
 <body>
@@ -135,9 +145,34 @@ const TITLES = [
 ];
 function getTitle(s){for(let i=TITLES.length-1;i>=0;i--)if(s>=TITLES[i].min)return TITLES[i];return TITLES[0];}
 
-const KEY = "fuusen-pan-v1";
-function load(){try{const d=localStorage.getItem(KEY);return d?JSON.parse(d):{seals:[],total:0};}catch{return{seals:[],total:0};}}
-function save(d){try{localStorage.setItem(KEY,JSON.stringify(d));}catch{}}
+const KEY = "fuusen-pan-v2";
+
+function loadData() {
+  try {
+    const d = localStorage.getItem(KEY);
+    return d ? JSON.parse(d) : { seals: [], history: [] };
+  } catch { return { seals: [], history: [] }; }
+}
+
+function saveData(d) {
+  try { localStorage.setItem(KEY, JSON.stringify(d)); } catch {}
+}
+
+function formatDate(ts) {
+  const d = new Date(ts);
+  const M = d.getMonth() + 1;
+  const D = d.getDate();
+  const h = String(d.getHours()).padStart(2,"0");
+  const m = String(d.getMinutes()).padStart(2,"0");
+  return `${M}/${D} ${h}:${m}`;
+}
+
+function rankEmoji(i) {
+  if (i === 0) return {label:"🥇", cls:"rank-1"};
+  if (i === 1) return {label:"🥈", cls:"rank-2"};
+  if (i === 2) return {label:"🥉", cls:"rank-3"};
+  return {label:`${i+1}`, cls:"rank-other"};
+}
 
 function App() {
   const [screen, setScreen] = useState("home");
@@ -151,32 +186,36 @@ function App() {
   const [balloons, setBalloons] = useState([]);
   const [seals, setSeals] = useState([]);
   const [newSeals, setNewSeals] = useState([]);
+  const [history, setHistory] = useState([]);
   const [cnt, setCnt] = useState(9);
   const scoreR = useRef(0);
   const comboR = useRef(0);
   const sealsR = useRef([]);
+  const historyR = useRef([]);
   const timerR = useRef(null);
   const fbR = useRef(null);
 
   useEffect(() => {
-    const d = load();
-    setSeals(d.seals||[]);
-    sealsR.current = d.seals||[];
+    const d = loadData();
+    setSeals(d.seals || []);
+    sealsR.current = d.seals || [];
+    setHistory(d.history || []);
+    historyR.current = d.history || [];
   }, []);
 
   function startGame(d) {
     clearInterval(timerR.current);
-    if(fbR.current) clearTimeout(fbR.current);
-    setDan(d); scoreR.current=0; comboR.current=0;
+    if (fbR.current) clearTimeout(fbR.current);
+    setDan(d); scoreR.current = 0; comboR.current = 0;
     setScore(0); setCombo(0); setTimeLeft(60); setFb(null); setBalloons([]);
     const nq = genQ(d);
-    setQ(nq); setChoices(makeChoices(nq,d,cnt));
+    setQ(nq); setChoices(makeChoices(nq, d, cnt));
     setScreen("game");
   }
 
   function nextQ(d) {
     const nq = genQ(d);
-    setQ(nq); setChoices(makeChoices(nq,d,cnt));
+    setQ(nq); setChoices(makeChoices(nq, d, cnt));
   }
 
   useEffect(() => {
@@ -193,16 +232,28 @@ function App() {
   function endGame() {
     clearInterval(timerR.current);
     const s = scoreR.current;
+    const currentDan = dan;
+
+    // シール
     const earned = [];
-    for (let i = 0; i < Math.min(Math.floor(s/3)+1, 5); i++) {
-      const emoji = ANIMALS[Math.floor(Math.random()*ANIMALS.length)];
-      const c = COLORS[Math.floor(Math.random()*COLORS.length)];
-      earned.push({emoji, c, id: Date.now()+i});
+    for (let i = 0; i < Math.min(Math.floor(s / 3) + 1, 5); i++) {
+      const emoji = ANIMALS[Math.floor(Math.random() * ANIMALS.length)];
+      const c = COLORS[Math.floor(Math.random() * COLORS.length)];
+      earned.push({ emoji, c, id: Date.now() + i });
     }
     setNewSeals(earned);
-    const upd = [...sealsR.current, ...earned];
-    setSeals(upd); sealsR.current = upd;
-    save({seals:upd, total:0});
+    const updatedSeals = [...sealsR.current, ...earned];
+    setSeals(updatedSeals);
+    sealsR.current = updatedSeals;
+
+    // 履歴（最新10件）
+    const danLabel = currentDan === 0 ? "まぜこぜ" : `${currentDan}のだん`;
+    const entry = { score: s, dan: danLabel, ts: Date.now() };
+    const updatedHistory = [entry, ...historyR.current].slice(0, 10);
+    setHistory(updatedHistory);
+    historyR.current = updatedHistory;
+
+    saveData({ seals: updatedSeals, history: updatedHistory });
     setScreen("result");
   }
 
@@ -212,139 +263,168 @@ function App() {
       scoreR.current++; comboR.current++;
       setScore(scoreR.current); setCombo(comboR.current);
       setFb("ok");
-      const bs = Array.from({length:6},(_,i)=>({
-        id:Date.now()+i, x:15+Math.random()*70, y:30+Math.random()*40,
-        color:["#ff6b6b","#ffd93d","#6bcb77","#4d96ff","#ff922b"][Math.floor(Math.random()*5)]
+      const bs = Array.from({length:6}, (_, i) => ({
+        id: Date.now() + i,
+        x: 15 + Math.random() * 70,
+        y: 30 + Math.random() * 40,
+        color: ["#ff6b6b","#ffd93d","#6bcb77","#4d96ff","#ff922b"][Math.floor(Math.random() * 5)]
       }));
-      setBalloons(b=>[...b,...bs]);
-      setTimeout(()=>setBalloons([]),900);
-      fbR.current = setTimeout(()=>{setFb(null);nextQ(dan);}, 600);
+      setBalloons(b => [...b, ...bs]);
+      setTimeout(() => setBalloons([]), 900);
+      fbR.current = setTimeout(() => { setFb(null); nextQ(dan); }, 600);
     } else {
-      comboR.current=0; setCombo(0); setFb("ng");
-      fbR.current = setTimeout(()=>setFb(null), 500);
+      comboR.current = 0; setCombo(0); setFb("ng");
+      fbR.current = setTimeout(() => setFb(null), 500);
     }
   }
 
   // HOME
-  if (screen==="home") return React.createElement("div",{className:"screen home-bg"},
-    React.createElement("div",{style:{textAlign:"center",padding:"0 24px"}},
-      React.createElement("div",{className:"bounce",style:{fontSize:"5rem",marginBottom:"16px"}},"🎈"),
-      React.createElement("h1",{className:"title"},"ふうせんパン！"),
-      React.createElement("p",{className:"subtitle"},"かけ算マスターになろう！"),
-      React.createElement("button",{className:"btn-start",onClick:()=>setScreen("select")},"はじめる！ 🚀"),
-      React.createElement("button",{className:"btn-link",onClick:()=>setScreen("zukan")},`📚 ずかんをみる（${seals.length}まい）`)
+  if (screen === "home") return React.createElement("div", {className:"screen home-bg"},
+    React.createElement("div", {style:{textAlign:"center",padding:"0 24px"}},
+      React.createElement("div", {className:"bounce", style:{fontSize:"5rem",marginBottom:"16px"}}, "🎈"),
+      React.createElement("h1", {className:"title"}, "ふうせんパン！"),
+      React.createElement("p", {className:"subtitle"}, "かけ算マスターになろう！"),
+      React.createElement("button", {className:"btn-start", onClick:()=>setScreen("select")}, "はじめる！ 🚀"),
+      React.createElement("button", {className:"btn-link", onClick:()=>setScreen("kiroku")}, "📊 きろくをみる"),
+      React.createElement("button", {className:"btn-link", onClick:()=>setScreen("zukan")}, `📚 ずかんをみる（${seals.length}まい）`)
     )
   );
 
   // SELECT
-  if (screen==="select") return React.createElement("div",{className:"screen-top select-bg"},
-    React.createElement("h2",{className:"section-title"},"なんのだん？"),
-    React.createElement("p",{className:"section-sub"},"だんをえらんでね！"),
-    React.createElement("button",{className:"btn-maze",onClick:()=>startGame(0)},"🌀 ぜんぶまぜこぜ！"),
-    React.createElement("div",{className:"dan-grid"},
-      ...[1,2,3,4,5,6,7,8,9].map(n=>
-        React.createElement("button",{key:n,className:"btn-dan",onClick:()=>startGame(n)},`${n}のだん`)
+  if (screen === "select") return React.createElement("div", {className:"screen-top select-bg"},
+    React.createElement("h2", {className:"section-title"}, "なんのだん？"),
+    React.createElement("p", {className:"section-sub"}, "だんをえらんでね！"),
+    React.createElement("button", {className:"btn-maze", onClick:()=>startGame(0)}, "🌀 ぜんぶまぜこぜ！"),
+    React.createElement("div", {className:"dan-grid"},
+      ...[1,2,3,4,5,6,7,8,9].map(n =>
+        React.createElement("button", {key:n, className:"btn-dan", onClick:()=>startGame(n)}, `${n}のだん`)
       )
     ),
-    React.createElement("div",{className:"choice-box"},
-      React.createElement("p",{className:"choice-label"},"せんたくしの数："),
-      React.createElement("div",{className:"choice-btns"},
-        ...[3,5,9].map(n=>
-          React.createElement("button",{
+    React.createElement("div", {className:"choice-box"},
+      React.createElement("p", {className:"choice-label"}, "せんたくしの数："),
+      React.createElement("div", {className:"choice-btns"},
+        ...[3,5,9].map(n =>
+          React.createElement("button", {
             key:n, className:`btn-choice ${cnt===n?"active":"inactive"}`,
             onClick:()=>setCnt(n)
-          },`${n}つ`)
+          }, `${n}つ`)
         )
       )
     ),
-    React.createElement("button",{className:"btn-link",onClick:()=>setScreen("home")},"もどる")
+    React.createElement("button", {className:"btn-link", onClick:()=>setScreen("home")}, "もどる")
   );
 
   // GAME
-  if (screen==="game" && q) {
-    const pct = (timeLeft/60)*100;
-    const barColor = timeLeft>30?"#6bcb77":timeLeft>10?"#ffd93d":"#ff6b6b";
-    const isMaze = dan===0;
-    const bgClass = fb==="ok"?"game-correct":fb==="ng"?"game-wrong":isMaze?"game-maze":"game-normal";
-    const colClass = cnt<=3?"choices-1":cnt<=5?"choices-2":"choices-3";
-    return React.createElement("div",{className:`screen-top ${bgClass}`,style:{justifyContent:"flex-start"}},
-      // balloons
-      ...balloons.map(b=>React.createElement("div",{
+  if (screen === "game" && q) {
+    const pct = (timeLeft / 60) * 100;
+    const barColor = timeLeft > 30 ? "#6bcb77" : timeLeft > 10 ? "#ffd93d" : "#ff6b6b";
+    const isMaze = dan === 0;
+    const bgClass = fb==="ok" ? "game-correct" : fb==="ng" ? "game-wrong" : isMaze ? "game-maze" : "game-normal";
+    const colClass = cnt <= 3 ? "choices-1" : cnt <= 5 ? "choices-2" : "choices-3";
+    return React.createElement("div", {className:`screen-top ${bgClass}`, style:{justifyContent:"flex-start"}},
+      ...balloons.map(b => React.createElement("div", {
         key:b.id, className:"balloon",
-        style:{left:`${b.x}%`,top:`${b.y}%`,color:b.color}
-      },"🎈")),
-      // timer
-      React.createElement("div",{className:"timer-row"},
-        React.createElement("span",null,`⏱ ${timeLeft}びょう`),
-        React.createElement("span",null,`⭐ ${score}もん`),
-        combo>=2?React.createElement("span",{style:{color:"#f97316"}},`🔥 ${combo}れんぞく！`):null
+        style:{left:`${b.x}%`, top:`${b.y}%`, color:b.color}
+      }, "🎈")),
+      React.createElement("div", {className:"timer-row"},
+        React.createElement("span", null, `⏱ ${timeLeft}びょう`),
+        React.createElement("span", null, `⭐ ${score}もん`),
+        combo >= 2 ? React.createElement("span", {style:{color:"#f97316"}}, `🔥 ${combo}れんぞく！`) : null
       ),
-      React.createElement("div",{className:"timer-bar-bg"},
-        React.createElement("div",{className:"timer-bar",style:{width:`${pct}%`,background:barColor}})
+      React.createElement("div", {className:"timer-bar-bg"},
+        React.createElement("div", {className:"timer-bar", style:{width:`${pct}%`, background:barColor}})
       ),
-      // question
-      React.createElement("div",{className:"question-card"},
-        React.createElement("p",{className:"question-label",style:{color:isMaze?"#c026d3":"#9ca3af"}},
-          isMaze?"🌀 まぜこぜモード":`${dan}のだん`
+      React.createElement("div", {className:"question-card"},
+        React.createElement("p", {className:"question-label", style:{color:isMaze?"#c026d3":"#9ca3af"}},
+          isMaze ? "🌀 まぜこぜモード" : `${dan}のだん`
         ),
-        React.createElement("p",{className:"question-text"},`${q.a} × ${q.b} = ?`)
+        React.createElement("p", {className:"question-text"}, `${q.a} × ${q.b} = ?`)
       ),
-      // choices
-      React.createElement("div",{className:`choices-grid ${colClass}`},
-        ...choices.map((c,i)=>
-          React.createElement("button",{key:i,className:"btn-answer",onClick:()=>answer(c)},c)
+      React.createElement("div", {className:`choices-grid ${colClass}`},
+        ...choices.map((c, i) =>
+          React.createElement("button", {key:i, className:"btn-answer", onClick:()=>answer(c)}, c)
         )
       ),
-      fb==="ng"?React.createElement("p",{className:"wrong-msg"},"もういっかい！💪"):null
+      fb === "ng" ? React.createElement("p", {className:"wrong-msg"}, "もういっかい！💪") : null
     );
   }
 
   // RESULT
-  if (screen==="result") {
+  if (screen === "result") {
     const t = getTitle(score);
-    const isMaze = dan===0;
-    return React.createElement("div",{className:"screen result-bg"},
-      React.createElement("div",{style:{textAlign:"center",width:"100%",maxWidth:"360px"}},
-        React.createElement("div",{style:{fontSize:"5rem",marginBottom:"16px"}},"t.emoji"===t.emoji?t.emoji:t.emoji),
-        React.createElement("h2",{style:{fontSize:"1.8rem",fontWeight:900,color:"white",textShadow:"2px 2px 0 #c05000",marginBottom:"4px"}},"きょうのスター！"),
-        React.createElement("p",{style:{color:"white",fontSize:"1.1rem",marginBottom:"16px"}},`「${t.label}」`),
-        React.createElement("div",{className:"result-card"},
-          React.createElement("p",{className:"result-score"},`${score}もん`),
-          React.createElement("p",{className:"result-sub"},isMaze?"🌀 まぜこぜモード":`${dan}のだん`),
-          combo>=3?React.createElement("p",{style:{color:"#ef4444",fontWeight:"bold",marginTop:"8px"}},`🔥 さいこうれんぞく ${combo}かい！`):null
+    const isMaze = dan === 0;
+    return React.createElement("div", {className:"screen result-bg"},
+      React.createElement("div", {style:{textAlign:"center",width:"100%",maxWidth:"360px"}},
+        React.createElement("div", {style:{fontSize:"5rem",marginBottom:"16px"}}, t.emoji),
+        React.createElement("h2", {style:{fontSize:"1.8rem",fontWeight:900,color:"white",textShadow:"2px 2px 0 #c05000",marginBottom:"4px"}}, "きょうのスター！"),
+        React.createElement("p", {style:{color:"white",fontSize:"1.1rem",marginBottom:"16px"}}, `「${t.label}」`),
+        React.createElement("div", {className:"result-card"},
+          React.createElement("p", {className:"result-score"}, `${score}もん`),
+          React.createElement("p", {className:"result-sub"}, isMaze ? "🌀 まぜこぜモード" : `${dan}のだん`),
+          combo >= 3 ? React.createElement("p", {style:{color:"#ef4444",fontWeight:"bold",marginTop:"8px"}}, `🔥 さいこうれんぞく ${combo}かい！`) : null
         ),
-        newSeals.length>0?React.createElement("div",{className:"result-card"},
-          React.createElement("p",{style:{fontWeight:"bold",color:"#374151",marginBottom:"8px"}},"🎁 シールをゲット！"),
-          React.createElement("div",{className:"seal-row"},
-            ...newSeals.map(s=>React.createElement("div",{
-              key:s.id,className:"seal-item",
+        newSeals.length > 0 ? React.createElement("div", {className:"result-card"},
+          React.createElement("p", {style:{fontWeight:"bold",color:"#374151",marginBottom:"8px"}}, "🎁 シールをゲット！"),
+          React.createElement("div", {className:"seal-row"},
+            ...newSeals.map(s => React.createElement("div", {
+              key:s.id, className:"seal-item",
               style:{background:`linear-gradient(135deg,${s.c[0]},${s.c[1]})`}
-            },s.emoji))
+            }, s.emoji))
           )
-        ):null,
-        React.createElement("button",{className:"btn-retry",style:{marginBottom:"12px"},onClick:()=>startGame(dan)},"もういっかい！🔄"),
-        React.createElement("button",{className:"btn-link",onClick:()=>setScreen("select")},"だんをかえる"),
-        React.createElement("button",{className:"btn-link",onClick:()=>setScreen("zukan")},`📚 ずかんをみる（${seals.length}まい）`)
+        ) : null,
+        React.createElement("button", {className:"btn-retry", style:{marginBottom:"12px"}, onClick:()=>startGame(dan)}, "もういっかい！🔄"),
+        React.createElement("button", {className:"btn-link", onClick:()=>setScreen("kiroku")}, "📊 きろくをみる"),
+        React.createElement("button", {className:"btn-link", onClick:()=>setScreen("select")}, "だんをかえる"),
+        React.createElement("button", {className:"btn-link", onClick:()=>setScreen("zukan")}, `📚 ずかんをみる（${seals.length}まい）`)
       )
     );
   }
 
+  // KIROKU
+  if (screen === "kiroku") {
+    // スコア降順でソートして表示
+    const sorted = [...history].sort((a, b) => b.score - a.score);
+    return React.createElement("div", {className:"screen-top kiroku-bg"},
+      React.createElement("h2", {style:{fontSize:"1.8rem",fontWeight:900,color:"white",textShadow:"2px 2px 0 #4c1d95",marginBottom:"4px"}}, "📊 きろく"),
+      React.createElement("p", {style:{color:"rgba(255,255,255,0.8)",marginBottom:"20px",fontSize:"0.9rem"}}, "さいきん10かいのきろく（スコアじゅん）"),
+      history.length === 0
+        ? React.createElement("div", {className:"kiroku-empty"},
+            React.createElement("p", {style:{fontSize:"2.5rem",marginBottom:"8px"}}, "📝"),
+            React.createElement("p", {style:{color:"#4b5563"}}, "まだきろくがないよ！\nゲームをやってみよう！")
+          )
+        : React.createElement("div", {className:"kiroku-card"},
+            ...sorted.map((h, i) => {
+              const r = rankEmoji(i);
+              return React.createElement("div", {key:i, className:"kiroku-row"},
+                React.createElement("span", {className:`kiroku-rank ${r.cls}`}, r.label),
+                React.createElement("div", {className:"kiroku-info"},
+                  React.createElement("div", {className:"kiroku-score"}, `${h.score}もん`),
+                  React.createElement("div", {className:"kiroku-dan"}, h.dan)
+                ),
+                React.createElement("div", {className:"kiroku-date"}, formatDate(h.ts))
+              );
+            })
+          ),
+      React.createElement("button", {className:"btn-link", style:{marginTop:"16px"}, onClick:()=>setScreen("home")}, "もどる")
+    );
+  }
+
   // ZUKAN
-  if (screen==="zukan") return React.createElement("div",{className:"screen-top zukan-bg"},
-    React.createElement("h2",{style:{fontSize:"1.8rem",fontWeight:900,color:"white",textShadow:"2px 2px 0 #3d8b40",marginBottom:"4px"}},"📚 シールずかん"),
-    React.createElement("p",{style:{color:"white",marginBottom:"16px"}},`ぜんぶで ${seals.length}まい！`),
-    seals.length===0
-      ?React.createElement("div",{className:"empty-box"},
-          React.createElement("p",{style:{fontSize:"2.5rem",marginBottom:"8px"}},"🤔"),
-          React.createElement("p",{style:{color:"#4b5563"}},"まだシールがないよ！\nゲームをやってゲットしよう！")
+  if (screen === "zukan") return React.createElement("div", {className:"screen-top zukan-bg"},
+    React.createElement("h2", {style:{fontSize:"1.8rem",fontWeight:900,color:"white",textShadow:"2px 2px 0 #3d8b40",marginBottom:"4px"}}, "📚 シールずかん"),
+    React.createElement("p", {style:{color:"white",marginBottom:"16px"}}, `ぜんぶで ${seals.length}まい！`),
+    seals.length === 0
+      ? React.createElement("div", {className:"empty-box"},
+          React.createElement("p", {style:{fontSize:"2.5rem",marginBottom:"8px"}}, "🤔"),
+          React.createElement("p", {style:{color:"#4b5563"}}, "まだシールがないよ！\nゲームをやってゲットしよう！")
         )
-      :React.createElement("div",{className:"seal-grid"},
-          ...seals.map((s,i)=>React.createElement("div",{
-            key:i,className:"seal-grid-item",
+      : React.createElement("div", {className:"seal-grid"},
+          ...seals.map((s, i) => React.createElement("div", {
+            key:i, className:"seal-grid-item",
             style:{background:`linear-gradient(135deg,${s.c[0]},${s.c[1]})`}
-          },s.emoji))
+          }, s.emoji))
         ),
-    React.createElement("button",{className:"btn-link",style:{marginTop:"24px"},onClick:()=>setScreen("home")},"もどる")
+    React.createElement("button", {className:"btn-link", style:{marginTop:"24px"}, onClick:()=>setScreen("home")}, "もどる")
   );
 
   return null;
